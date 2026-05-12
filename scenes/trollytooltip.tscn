@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://ctqtea3b4rmsk"]
+
+[ext_resource type="PackedScene" uid="uid://w36erdqwlar2" path="res://scenes/trolly_ui.tscn" id="1_b1o5c"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_b1o5c"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ymse7"]
+resource_local_to_scene = true
+blend_mode = 4
+shading_mode = 2
+albedo_color = Color(1, 1, 1, 0)
+albedo_texture = SubResource("ViewportTexture_b1o5c")
+texture_filter = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ymse7"]
+resource_local_to_scene = true
+lightmap_size_hint = Vector2i(7, 7)
+material = SubResource("StandardMaterial3D_ymse7")
+size = Vector2(1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ou2gm"]
+size = Vector3(1, 1.005127, 0.01)
+
+[node name="Node3D" type="StaticBody3D" unique_id=1301355096]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=109042292]
+transform = Transform3D(-0.99998474, 0.005201002, -0.001867419, 0.0018674443, 0, -0.9999983, -0.0052009937, -0.99998647, -9.712763e-06, -0.00020083785, 0.0030437112, 0.0009171963)
+mesh = SubResource("PlaneMesh_ymse7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1734180411]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0025634766, 0)
+shape = SubResource("BoxShape3D_ou2gm")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=2140579942]
+transparent_bg = true
+size = Vector2i(128, 108)
+size_2d_override = Vector2i(150, 150)
+render_target_update_mode = 4
+
+[node name="TrollyUi" parent="SubViewport" unique_id=1376576434 instance=ExtResource("1_b1o5c")]

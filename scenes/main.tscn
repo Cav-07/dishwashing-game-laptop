@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://bgsnwa80h0h64"]
+
+[ext_resource type="PackedScene" uid="uid://cxa3yf7kios78" path="res://scenes/camera.tscn" id="2_sugp2"]
+[ext_resource type="PackedScene" uid="uid://c74loudsfil84" path="res://assets/3d_assets/sink.fbx" id="4_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://cmmknft35buda" path="res://assets/3d_assets/faucet.fbx" id="5_o6xl0"]
+[ext_resource type="Shader" uid="uid://b18cnbd5rgxx2" path="res://assets/shaders_and_materials/pixelated.gdshader" id="5_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://dm8bletrotc0d" path="res://scenes/trolly.tscn" id="5_tefeu"]
+[ext_resource type="PackedScene" uid="uid://hfsqbf8kgl2x" path="res://assets/3d_assets/knobs.fbx" id="6_tipki"]
+[ext_resource type="PackedScene" uid="uid://bmi8aiewmpllr" path="res://assets/3d_assets/floor.fbx" id="7_o6xl0"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tbgi4"]
+render_priority = 0
+shader = ExtResource("5_tbgi4")
+shader_parameter/target_resolution = Vector2(320, 180)
+shader_parameter/colors_per_channel = 64.0
+shader_parameter/depth_outline_strength = 0.8
+shader_parameter/normal_outline_strength = 0.5
+
+[sub_resource type="QuadMesh" id="QuadMesh_tefeu"]
+material = SubResource("ShaderMaterial_tbgi4")
+flip_faces = true
+size = Vector2(2, 2)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_o5qli"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_0wfyh"]
+sky_material = SubResource("ProceduralSkyMaterial_o5qli")
+
+[sub_resource type="Environment" id="Environment_sugp2"]
+background_mode = 2
+sky = SubResource("Sky_0wfyh")
+tonemap_mode = 2
+glow_enabled = true
+
+[node name="Node3D" type="Node3D" unique_id=1338285229]
+
+[node name="shader" type="MeshInstance3D" parent="." unique_id=385928717]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1351719, 1.5052874)
+visible = false
+extra_cull_margin = 16384.0
+mesh = SubResource("QuadMesh_tefeu")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1460711571]
+environment = SubResource("Environment_sugp2")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=10291903]
+transform = Transform3D(0.9659259, 0, 0.25881907, 0, 1, 0, -0.25881907, 0, 0.9659258, -0.15817213, 1.14712, -2.5147557)
+
+[node name="Camera" parent="." unique_id=829679916 instance=ExtResource("2_sugp2")]
+
+[node name="Trolly" parent="." unique_id=49351374 instance=ExtResource("5_tefeu")]
+transform = Transform3D(1.9106855e-15, 4.371139e-08, 1, 1, -4.371139e-08, 0, 4.371139e-08, 1, -4.371139e-08, 6.5999928, 0.5812894, 5.975121)
+
+[node name="sink" parent="." unique_id=1862502835 instance=ExtResource("4_jyhfs")]
+transform = Transform3D(50, 0, 0, 0, 50, 0, 0, 0, 50, 5.138396, 0.5892185, 1.6889443)
+
+[node name="Faucet" parent="sink" unique_id=949547550 instance=ExtResource("5_o6xl0")]
+transform = Transform3D(1.9828988, 0, -0.26098317, 0, 2, 0, 0.26098317, 0, 1.9828988, -0.00036167353, 0.009648058, 0.0035474338)
+
+[node name="Rknob" parent="sink" unique_id=1111861439 instance=ExtResource("6_tipki")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0050254017, 0.006277102, 0.0020987317)
+
+[node name="Lknob" parent="sink" unique_id=1107038167 instance=ExtResource("6_tipki")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -0.0063616782, 0.0062851803, 0.0015474334)
+
+[node name="floor" parent="sink" unique_id=1695714089 instance=ExtResource("7_o6xl0")]
+transform = Transform3D(15.442749, 0, 0, 0, 1, 0, 0, 0, 15.607956, 0.027891755, -0.015295705, 0.08594251)
+
+[node name="floor2" parent="sink" unique_id=367065393 instance=ExtResource("7_o6xl0")]
+transform = Transform3D(-5.2453663e-07, -0.050279997, 0, 12, -2.1978086e-09, 0, 0, 0, 12.710159, -0.047855306, -0.020323707, 0.056283634)
+
+[node name="floor3" parent="sink" unique_id=597993161 instance=ExtResource("7_o6xl0")]
+transform = Transform3D(-5.2453663e-07, -0.050279997, 0, 12, -2.1978086e-09, 0, 0, 0, 12.710159, 0.105516806, -0.012775579, 0.05453142)
+
+[node name="floor4" parent="sink" unique_id=1562609352 instance=ExtResource("7_o6xl0")]
+transform = Transform3D(2.2928226e-14, 2.1978086e-09, 12.710159, 12, -2.1978086e-09, 0, 5.2453663e-07, 0.050279997, -5.555787e-07, 0.03590426, -0.0117843645, -0.021580128)
+
+[node name="floor5" parent="sink" unique_id=2041752423 instance=ExtResource("7_o6xl0")]
+transform = Transform3D(12.000001, 0, 0, 0, -2.1978086e-09, 12.710159, 0, -0.050279997, -5.555787e-07, 0.03590426, -0.011784355, 0.18587425)

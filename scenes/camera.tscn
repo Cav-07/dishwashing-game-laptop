@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://cxa3yf7kios78"]
+
+[ext_resource type="Script" uid="uid://dlmbm3g4p6u1i" path="res://scripts/camera.gd" id="1_cvpoc"]
+
+[sub_resource type="Animation" id="Animation_0wfyh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_kod1s"]
+resource_name = "back_from_trolly"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(2.1435478, 1),
+"update": 0,
+"values": [Vector3(-0.4904375, -2.88852, 0), Vector3(-0.43284166, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(2.1435473, 1),
+"update": 0,
+"values": [Vector3(6.529, 1.607, 5.226), Vector3(5.373, 1.607, 3.372)]
+}
+
+[sub_resource type="Animation" id="Animation_cvpoc"]
+resource_name = "trolly"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(2.3784142, 1),
+"update": 0,
+"values": [Vector3(0, -2.88852, 0), Vector3(-0.4904375, -2.88852, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(2.297397, 0.31864077),
+"update": 0,
+"values": [Vector3(5.373, 1.607, 3.372), Vector3(6.529, 1.607, 5.226)]
+}
+
+[sub_resource type="Animation" id="Animation_sugp2"]
+resource_name = "turn around"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.2332585, 2.549136),
+"update": 0,
+"values": [Vector3(-0.43284166, 0, 0), Vector3(0, -2.88852, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kod1s"]
+_data = {
+&"RESET": SubResource("Animation_0wfyh"),
+&"back_from_trolly": SubResource("Animation_kod1s"),
+&"trolly": SubResource("Animation_cvpoc"),
+&"turn around": SubResource("Animation_sugp2")
+}
+
+[node name="Camera" type="Camera3D" unique_id=829679916 node_paths=PackedStringArray("animation_camera", "camera")]
+script = ExtResource("1_cvpoc")
+animation_camera = NodePath("AnimationPlayer_camera")
+camera = NodePath(".")
+
+[node name="AnimationPlayer_camera" type="AnimationPlayer" parent="." unique_id=1517862729]
+libraries/ = SubResource("AnimationLibrary_kod1s")
+
+[node name="RayCast3D" type="RayCast3D" parent="." unique_id=1897597406]
+transform = Transform3D(1, 0, 0, 0, -1.7342633, -0.98960626, 0, 11.934601, -0.14380354, 0, 0, 0)

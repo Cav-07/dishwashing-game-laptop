@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cwkc6n4ou18y1"]
+
+[resource]
+resource_name = "openPBR_shader1"
+blend_mode = 4
+cull_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(0, 0, 0, 1)
+texture_filter = 0
+grow = true
+grow_amount = 0.003
